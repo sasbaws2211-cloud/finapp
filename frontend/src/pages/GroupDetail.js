@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import React, { useEffect, useState } from 'react';
-=======
 import React, { useEffect, useState, useCallback } from 'react';
->>>>>>> 17c6933 (initial update)
 import { useParams, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
@@ -19,17 +15,7 @@ export default function GroupDetail() {
   const { user } = useAuth();
   const [group, setGroup] = useState(null);
   const [transactions, setTransactions] = useState([]);
-<<<<<<< HEAD
-  const [loading, setLoading] = useState(true);
-  const [contributionAmount, setContributionAmount] = useState('');
-  const [contributeOpen, setContributeOpen] = useState(false);
 
-  useEffect(() => {
-    fetchGroupData();
-  }, [groupId]);
-
-  const fetchGroupData = async () => {
-=======
   const [policiesOpen, setPoliciesOpen] = useState(false);
   const [policiesText, setPoliciesText] = useState('');
   const [loading, setLoading] = useState(true);
@@ -41,23 +27,13 @@ export default function GroupDetail() {
   const [disburseDescription, setDisburseDescription] = useState('');
 
   const fetchGroupData = useCallback(async () => {
->>>>>>> 17c6933 (initial update)
+
     try {
       const [groupRes, transactionsRes] = await Promise.all([
         api.get(`/groups/${groupId}`),
         api.get(`/groups/${groupId}/transactions`)
       ]);
-<<<<<<< HEAD
-      
-      setGroup(groupRes.data);
-      setTransactions(transactionsRes.data);
-    } catch (error) {
-      toast.error('Failed to load group data');
-    } finally {
-      setLoading(false);
-    }
-  };
-=======
+
       // Validate group response shape (expect an object with uid/name)
       const g = groupRes.data;
       if (!g || typeof g !== 'object' || !g.uid || !g.name) {
@@ -88,19 +64,16 @@ export default function GroupDetail() {
   useEffect(() => {
     fetchGroupData();
   }, [fetchGroupData]);
->>>>>>> 17c6933 (initial update)
 
   const handleContribute = async (e) => {
     e.preventDefault();
 
     try {
       await api.post(`/groups/${groupId}/contribute`, {
-<<<<<<< HEAD
-        group_id: parseInt(groupId),
-=======
+
         // send group_uid as a string (UUID) to match backend expectations
         group_uid: String(groupId),
->>>>>>> 17c6933 (initial update)
+
         amount: parseFloat(contributionAmount)
       });
       toast.success('Contribution successful!');
@@ -112,8 +85,7 @@ export default function GroupDetail() {
     }
   };
 
-<<<<<<< HEAD
-=======
+
   const isCurrentUserAdmin = () => {
     if (!group || !group.members || !user) return false;
     return group.members.some((m) => m.user_uid === user.uid && m.is_admin === true);
@@ -186,7 +158,7 @@ export default function GroupDetail() {
     }
   };
 
->>>>>>> 17c6933 (initial update)
+
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -270,8 +242,7 @@ export default function GroupDetail() {
           <Card className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm">
             <p className="text-slate-600 text-sm mb-2">MEMBERS</p>
             <h2 className="font-chivo text-5xl font-bold text-emerald-950">{group.member_count || 0}</h2>
-<<<<<<< HEAD
-=======
+
             <div className="mt-4 space-y-2">
               {(group.members || []).map((m) => (
                 <div key={m.uid} className="flex items-center justify-between">
@@ -322,7 +293,7 @@ export default function GroupDetail() {
                 </Dialog>
               </div>
             )}
->>>>>>> 17c6933 (initial update)
+
           </Card>
 
           <Card className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm">
@@ -332,8 +303,7 @@ export default function GroupDetail() {
           </Card>
         </div>
 
-<<<<<<< HEAD
-=======
+
         {/* Policies / Rules */}
         <Card className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm mb-8">
           <div className="flex justify-between items-center mb-4">
@@ -360,7 +330,7 @@ export default function GroupDetail() {
           </Dialog>
         </Card>
 
->>>>>>> 17c6933 (initial update)
+
         {/* Transaction Ledger */}
         <Card className="bg-white rounded-2xl border border-stone-200 shadow-sm p-8">
           <h2 className="font-chivo text-2xl font-bold text-emerald-950 mb-6">Transaction Ledger</h2>
